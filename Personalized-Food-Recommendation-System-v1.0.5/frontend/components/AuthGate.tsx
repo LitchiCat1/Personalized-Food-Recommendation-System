@@ -98,6 +98,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [nickname, setNickname] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [inviteCode, setInviteCode] = useState('');
   // 從其他裝置或 tunnel 連進來時，註冊要邀請碼或不開放；由後端依連線來源決定
   const [signupMode, setSignupMode] = useState<SignupMode>('open');
@@ -331,13 +332,33 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     setMessage(`請在跑後端的電腦上執行：python backend/scripts/reset_password.py "${name}"`);
   };
 
+  const switchMode = (nextMode: 'login' | 'signup') => {
+    setMode(nextMode);
+    setMessage(null);
+    setConfirmPassword('');
+  };
+
   const submit = async () => {
+    const trimmedNickname = nickname.trim();
+    if (!trimmedNickname) {
+      setMessage('請輸入暱稱。');
+      return;
+    }
+    if (!password) {
+      setMessage('請輸入密碼。');
+      return;
+    }
+    if (mode === 'signup' && password !== confirmPassword) {
+      setMessage('兩次輸入的密碼不一致，請再確認。');
+      return;
+    }
+
     setBusy(true);
     setMessage(null);
     try {
       const session = mode === 'login'
-        ? await signIn(apiBaseUrl, nickname.trim(), password)
-        : await signUp(apiBaseUrl, nickname.trim(), password, signupMode === 'code' ? inviteCode.trim() : undefined);
+        ? await signIn(apiBaseUrl, trimmedNickname, password)
+        : await signUp(apiBaseUrl, trimmedNickname, password, signupMode === 'code' ? inviteCode.trim() : undefined);
       applySession(session);
     } catch (error: any) {
       setMessage(describeAuthError(error, mode === 'login' ? '登入失敗，請稍後再試。' : '註冊失敗，請稍後再試。'));
@@ -546,6 +567,28 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   return (
     <View style={styles.screen}>
       <View style={styles.card}>
+        <View style={styles.modeTabs} accessibilityRole="tablist">
+          {([
+            ['login', '登入'],
+            ['signup', '建立帳號'],
+          ] as const).map(([tabMode, label]) => {
+            const active = mode === tabMode;
+            return (
+              <Pressable
+                key={tabMode}
+                accessibilityRole="tab"
+                accessibilityLabel={label}
+                aria-selected={active}
+                disabled={busy}
+                onPress={() => switchMode(tabMode)}
+                style={[styles.modeTab, active && styles.modeTabActive]}
+              >
+                <Text style={[styles.modeTabText, active && styles.modeTabTextActive]}>{label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
         <Text style={styles.title}>{title}</Text>
         {/* 先前寫「後端會用 access token 驗證你的 user_id」——
             使用者不需要知道我們用什麼登入系統。 */}
@@ -577,14 +620,34 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           autoCapitalize="none"
           autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
           onChangeText={setPassword}
-          onSubmitEditing={submit}
+          onSubmitEditing={mode === 'login' ? submit : undefined}
           placeholder="自己記得住就好"
           placeholderTextColor={Palette.text.tertiary}
-          returnKeyType="go"
+          returnKeyType={mode === 'login' ? 'go' : 'next'}
           secureTextEntry
           style={styles.input}
           value={password}
         />
+
+        {mode === 'signup' ? (
+          <>
+            <Text style={styles.inputLabel} nativeID="auth-confirm-password-label">確認密碼</Text>
+            <TextInput
+              accessibilityLabel="確認密碼"
+              accessibilityLabelledBy="auth-confirm-password-label"
+              autoCapitalize="none"
+              autoComplete="new-password"
+              onChangeText={setConfirmPassword}
+              onSubmitEditing={signupMode === 'code' ? undefined : submit}
+              placeholder="再輸入一次密碼"
+              placeholderTextColor={Palette.text.tertiary}
+              returnKeyType={signupMode === 'code' ? 'next' : 'go'}
+              secureTextEntry
+              style={styles.input}
+              value={confirmPassword}
+            />
+          </>
+        ) : null}
 
         {mode === 'signup' && signupMode === 'code' ? (
           <>
@@ -613,13 +676,13 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={mode === 'login' ? '登入' : '註冊'}
+          accessibilityLabel={mode === 'login' ? '登入' : '建立帳號'}
           aria-disabled={busy || signupClosed} aria-busy={busy}
           disabled={busy || signupClosed}
           onPress={submit}
           style={[styles.primaryButton, (busy || signupClosed) && styles.disabledButton]}
         >
-          {busy ? <ActivityIndicator color={Palette.bg.primary} /> : <Text style={styles.primaryText}>{mode === 'login' ? '登入' : '註冊'}</Text>}
+          {busy ? <ActivityIndicator color={Palette.bg.primary} /> : <Text style={styles.primaryText}>{mode === 'login' ? '登入' : '建立帳號'}</Text>}
         </Pressable>
 
         {mode === 'login' ? (
@@ -637,7 +700,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={mode === 'login' ? '建立帳號' : '回到登入'}
-          onPress={() => setMode(mode === 'login' ? 'signup' : 'login')}
+          onPress={() => switchMode(mode === 'login' ? 'signup' : 'login')}
           style={styles.secondaryButton}
         >
           <Text style={styles.secondaryText}>{mode === 'login' ? '還沒有帳號？建立帳號' : '已有帳號？回到登入'}</Text>
@@ -678,6 +741,34 @@ const styles = StyleSheet.create({
     borderColor: Palette.border.subtle,
     backgroundColor: Palette.bg.card,
     ...Shadows.card,
+  },
+  modeTabs: {
+    flexDirection: 'row',
+    gap: Spacing.xs,
+    padding: 4,
+    borderRadius: Radius.lg,
+    backgroundColor: Palette.bg.secondary,
+    borderWidth: 1,
+    borderColor: Palette.border.subtle,
+    marginBottom: Spacing.lg,
+  },
+  modeTab: {
+    flex: 1,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: Radius.md,
+  },
+  modeTabActive: {
+    backgroundColor: Palette.accent.green,
+  },
+  modeTabText: {
+    color: Palette.text.secondary,
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  modeTabTextActive: {
+    color: Palette.bg.primary,
   },
   kicker: {
     color: Palette.accent.green,

@@ -1,0 +1,67 @@
+- generic [ref=f3e14]:
+  - generic [ref=f3e95]:
+    - generic [ref=f3e96]:
+      - generic [ref=f3e97]: NutriLens
+      - generic [ref=f3e98]: AI food safety radar
+      - generic [ref=f3e99]: v1.0.4
+    - tablist [ref=f3e101]:
+      - link "前往首頁" [ref=f3e102] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e103]: "01"
+        - generic [ref=f3e104]: 
+        - generic [ref=f3e105]: 首頁
+      - link "前往辨識" [ref=f3e106] [cursor=pointer]:
+        - /url: /scanner
+        - generic [ref=f3e107]: "02"
+        - generic [ref=f3e108]: 
+        - generic [ref=f3e109]: 辨識
+      - link "前往店家" [ref=f3e110] [cursor=pointer]:
+        - /url: /recommend
+        - generic [ref=f3e111]: "03"
+        - generic [ref=f3e112]: 
+        - generic [ref=f3e113]: 店家
+      - link "前往趨勢" [ref=f3e114] [cursor=pointer]:
+        - /url: /history
+        - generic [ref=f3e115]: "04"
+        - generic [ref=f3e116]: 
+        - generic [ref=f3e117]: 趨勢
+      - link "前往我的" [ref=f3e118] [cursor=pointer]:
+        - /url: /profile
+        - generic [ref=f3e119]: "05"
+        - generic [ref=f3e120]: 
+        - generic [ref=f3e121]: 我的
+    - generic [ref=f3e122]:
+      - generic [ref=f3e123]: Test
+      - generic [ref=f3e124]: 健康檔案已設定
+  - generic [ref=f3e17]:
+    - generic [ref=f3e18]: AI 食物辨識
+    - generic [ref=f3e21]:
+      - generic [ref=f3e22]:
+        - tablist [ref=f3e23]:
+          - tab "拍照" [ref=f3e24] [cursor=pointer]
+          - tab "相簿" [ref=f3e27] [cursor=pointer]
+          - tab "營養標示" [ref=f3e30] [cursor=pointer]
+          - tab "菜單" [ref=f3e33] [cursor=pointer]
+          - tab "手動搜尋" [selected] [ref=f3e36] [cursor=pointer]
+        - generic [ref=f3e126]:
+          - textbox "搜尋食品名稱" [ref=f3e127]:
+            - /placeholder: 輸入食品名稱，例如：白飯
+            - text: Chickpeas, from dried, no added fat
+          - button "搜尋" [ref=f3e128] [cursor=pointer]
+        - generic [ref=f3e130]:
+          - generic [ref=f3e131]: 
+          - generic [ref=f3e132]:
+            - generic [ref=f3e133]: 安全條件已套用
+            - generic [ref=f3e134]: 疾病：未設定 · 過敏原：未設定
+      - generic [ref=f3e136]:
+        - generic [ref=f3e137]:
+          - generic [ref=f3e138]: 食品候選預覽
+          - generic [ref=f3e139]: 每 100 g 參考值
+        - generic [ref=f3e141]:
+          - generic [ref=f3e143]:
+            - generic [ref=f3e144]: Chickpeas, from dried, no added fat
+            - generic [ref=f3e145]: 每 100 g · USDA FNDDS
+          - generic [ref=f3e146]:
+            - generic [ref=f3e147]: 熱量 164 kcal
+            - generic [ref=f3e148]: 蛋白質 8g
+            - generic [ref=f3e149]: 鈉 7mg

@@ -1,0 +1,15 @@
+[   73155ms] Error: Minified React error #418; visit https://react.dev/errors/418?args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    at bl (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:36758)
+    at Sl (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:38058)
+    at vi (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:89665)
+    at vc (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:118580)
+    at mc (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:117828)
+    at pc (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:117739)
+    at dc (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:117604)
+    at Js (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:113483)
+    at $c (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:322:125105)
+    at MessagePort.q (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:334:1531)
+[  176033ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://127.0.0.1:8167/scanner:1
+[  233751ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8167/user/test-user:1
+[  335499ms] NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
+    at HTMLInputElement.<anonymous> (http://127.0.0.1:8167/_expo/static/js/web/entry-2afc7c7780587cff8b37bbe850ec2f0e.js:1122:1837)

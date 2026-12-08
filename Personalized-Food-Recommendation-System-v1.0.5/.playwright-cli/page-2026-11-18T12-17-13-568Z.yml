@@ -1,0 +1,80 @@
+- generic [ref=f1e15]:
+  - generic [ref=f1e24]:
+    - generic [ref=f1e25]:
+      - generic [ref=f1e26]:
+        - generic [ref=f1e27]: AI 食物辨識
+        - generic [ref=f1e28]: 拍照、上傳相簿或掃描營養標示，系統會套用健康條件和過敏原做安全檢查。
+      - generic [ref=f1e29]: 待營養配對
+    - generic [ref=f1e31]:
+      - generic [ref=f1e32]:
+        - tablist [ref=f1e33]:
+          - tab "拍照" [ref=f1e34] [cursor=pointer]
+          - tab "相簿" [selected] [ref=f1e37] [cursor=pointer]
+          - tab "營養標示" [ref=f1e40] [cursor=pointer]
+          - tab "菜單" [ref=f1e43] [cursor=pointer]
+          - tab "手動搜尋" [ref=f1e46] [cursor=pointer]
+        - generic [ref=f1e49]:
+          - generic [ref=f1e50]: 
+          - generic [ref=f1e52]: 1 項食物待確認
+          - generic [ref=f1e53]: 目前沒有配對營養資料；1 項待確認，尚未計入。
+          - button "選擇餐點照片" [ref=f1e117] [cursor=pointer]:
+            - generic [ref=f1e57]:
+              - generic [ref=f1e58]: 
+              - generic [ref=f1e59]: 選擇餐點照片
+          - button "清除辨識結果" [ref=f1e120] [cursor=pointer]:
+            - generic [ref=f1e121]:
+              - generic [ref=f1e122]: 
+              - generic [ref=f1e123]: 清除辨識結果
+        - generic [ref=f1e60]:
+          - generic [ref=f1e61]: 
+          - generic [ref=f1e62]:
+            - generic [ref=f1e63]: 安全條件已套用
+            - generic [ref=f1e64]: 疾病：未設定 · 過敏原：未設定
+      - generic [ref=f1e66]:
+        - generic [ref=f1e67]:
+          - generic [ref=f1e68]: 辨識結果
+          - generic [ref=f1e124]: 1 項食物
+        - generic [ref=f1e126]:
+          - generic [ref=f1e127]:
+            - generic [ref=f1e128]: 
+            - generic [ref=f1e129]: 需確認或補充營養資料的食物
+          - generic [ref=f1e130]:
+            - generic [ref=f1e131]: 炒菜葉 (92%)：已辨識食物，但缺少相同食品與食用狀態的可信營養資料；未計入營養合計，請以標示或自訂食品補充
+            - generic [ref=f1e132]: 建議搜尋：炒菜葉
+            - generic [ref=f1e133]:
+              - generic [ref=f1e134]: 確認食材名稱
+              - textbox "炒菜葉 的食材名稱" [ref=f1e135]: 炒菜葉
+              - generic [ref=f1e136]: 只確認名稱；不會提高影像信心或修改估計份量。
+              - button "確認食材名稱並重新查找" [ref=f1e137] [cursor=pointer]:
+                - generic [ref=f1e138]: 
+                - generic [ref=f1e139]: 確認並重新查找
+        - generic [ref=f1e69]:
+          - generic [ref=f1e70]: 
+          - generic [ref=f1e71]: 營養資料尚待確認
+          - generic [ref=f1e72]: 已辨識的食物目前沒有可直接記錄的營養資料，請查看待確認項目。
+  - tablist [ref=f1e74]:
+    - tab "  首頁" [ref=f1e76] [cursor=pointer]:
+      - generic [ref=f1e77]:
+        - generic [ref=f1e78]: 
+        - generic [ref=f1e80]: 
+      - generic [ref=f1e82]: 首頁
+    - tab "  辨識" [selected] [ref=f1e84] [cursor=pointer]:
+      - generic [ref=f1e85]:
+        - generic [ref=f1e86]: 
+        - generic [ref=f1e89]: 
+      - generic [ref=f1e92]: 辨識
+    - tab "  店家" [ref=f1e94] [cursor=pointer]:
+      - generic [ref=f1e95]:
+        - generic [ref=f1e96]: 
+        - generic [ref=f1e98]: 
+      - generic [ref=f1e100]: 店家
+    - tab "  趨勢" [ref=f1e102] [cursor=pointer]:
+      - generic [ref=f1e103]:
+        - generic [ref=f1e104]: 
+        - generic [ref=f1e106]: 
+      - generic [ref=f1e108]: 趨勢
+    - tab "  我的" [ref=f1e110] [cursor=pointer]:
+      - generic [ref=f1e111]:
+        - generic [ref=f1e112]: 
+        - generic [ref=f1e114]: 
+      - generic [ref=f1e116]: 我的
